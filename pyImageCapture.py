@@ -1,38 +1,16 @@
-# Desktop Gifer
-# v0.4 : added a basic screenshot to clipboard as bmp
-# v. 0.4
-
-# Reference for screenshot to clipboard
-# Use Python to copy pictures to the clipboard
-# Clay 2020-10-30 Python
-# https://clay-atlas.com/us/blog/2020/10/30/python-en-pillow-screenshot-copy-clipboard/
-# ..Who referenced
-# https://stackoverflow.com/questions/41748280/python-pillow-how-to-take-a-screenshot-of-the-screen-or-turn-text-into-an-image
-# https://stackoverflow.com/questions/11063458/python-script-to-copy-text-to-clipboard
+# Desktop screen capper
 
 # UI - tkinter
-from asyncio.windows_events import NULL
 import tkinter as tk
 from tkinter import Label, filedialog, PhotoImage
-
 # Image grabber
 # from PIL import Image, ImageGrab
 from PIL import Image, ImageGrab
-
-
 import os
-
 
 mainBgColor = "#263D42"
 optsBg = "#f1f1aa"
-
-settingspath = "./pygiferSettingser/"
-# UI CONTROL:
-#global giferWindow ( mainUI() )
-
-# 00.
-# SETTINGS - VARIABLES: varControl ( SettingsControl() )
-
+settingspath = "./icon/"
 
 # Settings control class
 class SettingsControl:
@@ -97,9 +75,6 @@ class SettingsControl:
         with open('./Defaults.txt','w') as f:
             f.write(str(textcontent))
 
-
-
-
 # window size
 def setSize():
     size_str = varControl.winsize
@@ -113,10 +88,6 @@ def setSize():
     geo_str = str(x)+"x"+str(y)
     root.geometry(geo_str)
     
-
-
-
-
 # Bounds
 def getBounds():
     root.update()
@@ -165,7 +136,7 @@ def saveOne(new_img,outputpath):
         msg = "Saved: "+img_path
         print(msg)
         root.update()
-        giferWindow.setInfoText(msg,0)
+        capperWindow.setInfoText(msg,0)
 
         openInExplorer()
     else:
@@ -180,27 +151,23 @@ def openInExplorer():
 # Options
 def toggleOpts():
     
-    giferWindow.button_opts.showing = not giferWindow.button_opts.showing
-
-    if giferWindow.button_opts.showing:
-        giferWindow.button_opts.config(bg="yellow",fg='black')
-        
-        giferWindow.optsframe.pack(fill="both",expand=True)
-
+    capperWindow.button_opts.showing = not capperWindow.button_opts.showing
+    if capperWindow.button_opts.showing:
+        capperWindow.button_opts.config(bg="yellow",fg='black')        
+        capperWindow.optsframe.pack(fill="both",expand=True)
     else:
-        giferWindow.button_opts.config(bg=mainBgColor,fg='white')
-        giferWindow.optsframe.pack_forget()
+        capperWindow.button_opts.config(bg=mainBgColor,fg='white')
+        capperWindow.optsframe.pack_forget()
 # Main buttons visibility
 def mainButtonsVisible(tostate):
     if tostate == False:
-        for b in giferWindow.mainbuttons:
-            #giferWindow.mainbuttons[] = [button_opts,imggrab,toggletp,button_quit]
+        for b in capperWindow.mainbuttons:
             b.place_forget()
-            giferWindow.button_opts.place_forget()
+            capperWindow.button_opts.place_forget()
     else:
-        for b in giferWindow.mainbuttons:
+        for b in capperWindow.mainbuttons:
             b.place(relx=b.relx,rely=b.rely,anchor=b.ankkuri)
-            giferWindow.button_opts.place(x=giferWindow.button_opts.xval,rely=giferWindow.button_opts.rely,anchor=giferWindow.button_opts.ankkuri)
+            capperWindow.button_opts.place(x=capperWindow.button_opts.xval,rely=capperWindow.button_opts.rely,anchor=capperWindow.button_opts.ankkuri)
 
 # UI 
 class mainUI:
@@ -217,16 +184,12 @@ class mainUI:
 
         
     def setupRoot(self):
-        root.title('Screen Giffer')
-        root.geometry("500x300")
-        #root.iconbitmap('d:/zOmat työt/tKinter/AppOpener2/tk.ico') #If not in same folder as py
-        
+        root.title('Screen Capper')
+        root.geometry("500x300")        
         # Icon
-        if os.path.isfile(settingspath+'pyGiferIcon256.png'):
-            _icon = PhotoImage(file=settingspath+'pyGiferIcon256.png') 
+        if os.path.isfile(settingspath+'pyImageCaptureIcon256.png'):
+            _icon = PhotoImage(file=settingspath+'pyImageCaptureIcon256.png') 
             root.iconphoto(True,_icon) 
-            #root.icon = _icon
-
 
     def setupCanvas(self):
                 
@@ -369,11 +332,7 @@ class mainUI:
             t1_b.pack(padx=20,side = "right")
             t1_info2= Label(t1_holder,bg=optsBg,text=varControl.oppath)
             t1_info2.pack(padx=20,side = "right")
-
-
-            
-
-
+        
             # image format
             t3_holder = Label(optsframe,bg=optsBg,text="")
             t3_holder.pack(padx=50)
@@ -468,7 +427,7 @@ class mainUI:
 root = tk.Tk()
 varControl = SettingsControl()  
 varControl.loadDefaults()
-giferWindow = mainUI()
+capperWindow = mainUI()
 
 root.wm_attributes("-transparentcolor", "#f1f1f1")
 # Run main loop 
@@ -476,5 +435,3 @@ root.mainloop()
 
 # Actions when app is closed
 varControl.saveDefaults()
-
-# tip. Use some web Gif Optimizer for smaller size
