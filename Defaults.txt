@@ -1,0 +1,4 @@
+oppath;//;./;/SGDefaults/;
+imgformat;//;jpg;/SGDefaults/;
+winsize;//;256x256;/SGDefaults/;
+minimizestart;//;False;/SGDefaults/;
